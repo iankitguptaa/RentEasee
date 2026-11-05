@@ -91,7 +91,7 @@ export const getProperties = async (req, res) => {
       owner: {
         name: prop.ownerName || prop.owner?.name || 'Verified Owner',
         type: 'Verified Owner',
-        avatar: prop.ownerAvatar || prop.owner?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+        avatar: prop.ownerAvatar || prop.owner?.avatar || '',
         phone: prop.ownerPhone || prop.owner?.phone || '+91 98765 43210',
         responseRate: '98% (Responds in ~15 mins)',
         memberSince: '2023',
@@ -130,7 +130,7 @@ export const getPropertyById = async (req, res) => {
         owner: {
           name: property.ownerName || property.owner?.name || 'Verified Owner',
           type: 'Verified Owner',
-          avatar: property.ownerAvatar || property.owner?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+          avatar: property.ownerAvatar || property.owner?.avatar || '',
           phone: property.ownerPhone || property.owner?.phone || '+91 98765 43210',
           responseRate: '98% (Responds in ~15 mins)',
           memberSince: '2023',

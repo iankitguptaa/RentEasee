@@ -70,11 +70,14 @@ export const AppProvider = ({ children }) => {
   }, [fetchProperties]);
 
   // User state
+  // Old accounts may still carry the stock photo the backend used to assign; treat it as "no photo".
+  const cleanAvatar = (url) => (url && !url.includes('images.unsplash.com') ? url : '');
+
   const defaultUser = {
     name: 'Aarav Sharma',
     email: 'aarav.sharma@example.com',
     phone: '+91 98765 43210',
-    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+    avatar: '',
     role: 'tenant',
     isLoggedIn: false
   };
@@ -89,7 +92,7 @@ export const AppProvider = ({ children }) => {
             name: parsed.name ?? defaultUser.name,
             email: parsed.email ?? defaultUser.email,
             phone: parsed.phone ?? defaultUser.phone,
-            avatar: parsed.avatar ?? defaultUser.avatar,
+            avatar: cleanAvatar(parsed.avatar),
             role: (parsed.role || 'tenant').toLowerCase(),
             isLoggedIn: typeof parsed.isLoggedIn === 'boolean' ? parsed.isLoggedIn : false
           };
@@ -120,7 +123,7 @@ export const AppProvider = ({ children }) => {
         name: res.name || formData.name || 'Property Owner',
         email: res.email || formData.email,
         phone: res.phone || '+91 98765 43210',
-        avatar: res.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+        avatar: cleanAvatar(res.avatar),
         role: (res.role || targetRole).toLowerCase(),
         isLoggedIn: true
       };
@@ -133,9 +136,7 @@ export const AppProvider = ({ children }) => {
         name: formData.name || (targetRole === 'owner' ? 'Vikram Malhotra (Owner)' : formData.email ? formData.email.split('@')[0] : 'User'),
         email: formData.email || 'owner@renteasee.com',
         phone: formData.phone || '+91 98201 44512',
-        avatar: targetRole === 'owner' 
-          ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
-          : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+        avatar: '',
         role: targetRole,
         isLoggedIn: true
       };
@@ -156,7 +157,7 @@ export const AppProvider = ({ children }) => {
         name: res.name || formData.name || 'New User',
         email: res.email || formData.email,
         phone: res.phone || '+91 98765 43210',
-        avatar: res.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+        avatar: cleanAvatar(res.avatar),
         role: (res.role || targetRole).toLowerCase(),
         isLoggedIn: true
       };
@@ -168,7 +169,7 @@ export const AppProvider = ({ children }) => {
         name: formData.name || (targetRole === 'owner' ? 'New Property Owner' : 'New Tenant'),
         email: formData.email || 'user@renteasee.com',
         phone: formData.phone || '+91 98765 43210',
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+        avatar: '',
         role: targetRole,
         isLoggedIn: true
       };

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Home, Compass, Bookmark, MessageSquare, User, Menu, X, ArrowUpRight, Search, Sun, Moon, PlusCircle, Building2, KeyRound, RefreshCw } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Logo } from './Logo';
+import { Avatar } from './Avatar';
 
 export const Navbar = () => {
   const { activePage, navigateTo, savedPropertyIds, user, logoutUser, setIsAuthModalOpen, setAuthMode, switchRole, theme, toggleTheme } = useApp();
@@ -97,10 +98,11 @@ export const Navbar = () => {
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 className="flex items-center gap-2 p-1 pl-2 pr-3.5 rounded-full border border-white/60 dark:border-white/10 hover:border-[#16a34a] bg-white/60 dark:bg-black/60 backdrop-blur-md transition-all text-xs font-semibold shadow-xs"
               >
-                <img
-                  src={user?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'}
-                  alt={user?.name || 'User'}
-                  className="w-6 h-6 rounded-full object-cover border border-[#16a34a]"
+                <Avatar
+                  src={user?.avatar}
+                  name={user?.name}
+                  className="w-6 h-6 rounded-full border border-[#16a34a]"
+                  textClassName="text-[10px]"
                 />
                 <span className="text-[#171717] dark:text-white font-medium">{(user?.name || 'User').split(' ')[0]}</span>
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#16a34a]/10 text-[#16a34a] capitalize">
@@ -258,7 +260,7 @@ export const Navbar = () => {
             {user.isLoggedIn ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <img src={user.avatar} alt={user.name} className="w-9 h-9 rounded-full border border-[#16a34a]" />
+                  <Avatar src={user.avatar} name={user.name} className="w-9 h-9 rounded-full border border-[#16a34a]" textClassName="text-sm" />
                   <div>
                     <p className="text-xs font-semibold text-[#171717] dark:text-white">{user.name}</p>
                     <p className="text-[10px] text-[#888888]">{user.email}</p>

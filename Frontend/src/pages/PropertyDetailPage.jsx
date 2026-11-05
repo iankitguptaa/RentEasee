@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { PropertyGalleryModal } from '../components/property/PropertyGalleryModal';
 import { ScheduleVisitModal } from '../components/property/ScheduleVisitModal';
 import { RentAgreementModal } from '../components/property/RentAgreementModal';
+import { Avatar } from '../components/common/Avatar';
 import { 
   ArrowLeft, MapPin, ShieldCheck, Heart, Share2, Bed, Bath, Maximize2, 
   Calendar, Check, Phone, UserCheck, MessageCircle, FileText, Star, Send
@@ -67,7 +68,7 @@ export const PropertyDetailPage = () => {
       rating: Number(newReview.rating),
       date: 'Just Now',
       comment: newReview.comment,
-      avatar: user?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'
+      avatar: user?.avatar || ''
     };
     setReviewsList(prev => [revObj, ...prev]);
     setNewReview({ rating: 5, comment: '' });
@@ -272,7 +273,7 @@ export const PropertyDetailPage = () => {
                   <div key={rev.id} className="p-4 bg-[#fafafa] dark:bg-[#0f0f0f] rounded-xl border border-[#ebebeb] dark:border-[#262626] space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <img src={rev.avatar} alt={rev.name} className="w-8 h-8 rounded-full object-cover border border-[#16a34a]" />
+                        <Avatar src={rev.avatar} name={rev.name} className="w-8 h-8 rounded-full border border-[#16a34a]" />
                         <div>
                           <p className="text-xs font-bold text-[#171717] dark:text-white">{rev.name}</p>
                           <p className="text-[10px] text-[#888888]">{rev.date}</p>
@@ -316,10 +317,11 @@ export const PropertyDetailPage = () => {
               <div className="space-y-3">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#888888] dark:text-[#a1a1a1]">Listed By Owner</span>
                 <div className="flex items-center gap-3">
-                  <img
+                  <Avatar
                     src={property.owner.avatar}
-                    alt={property.owner.name}
-                    className="w-12 h-12 rounded-full object-cover border border-[#ebebeb] dark:border-[#262626]"
+                    name={property.owner.name}
+                    className="w-12 h-12 rounded-full border border-[#ebebeb] dark:border-[#262626]"
+                    textClassName="text-lg"
                   />
                   <div>
                     <h4 className="text-sm font-bold text-[#171717] dark:text-white">{property.owner.name}</h4>

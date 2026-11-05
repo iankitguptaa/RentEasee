@@ -4,6 +4,7 @@ import { PropertyCard } from '../components/property/PropertyCard';
 import { LiquidSelect } from '../components/common/LiquidSelect';
 import { Bookmark, Calendar, User, ShieldCheck, ArrowRight, Building2, PlusCircle, Eye, Edit, CheckCircle, X, Upload, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
+import { Avatar } from '../components/common/Avatar';
 
 export const DashboardPage = () => {
   const { user, properties, fetchProperties, savedPropertyIds, enquiries, navigateTo, setIsAuthModalOpen, setAuthMode, showToast } = useApp();
@@ -143,10 +144,11 @@ export const DashboardPage = () => {
         {/* Dashboard Header */}
         <div className="bg-white dark:bg-[#171717] rounded-2xl p-6 sm:p-8 border border-[#ebebeb] dark:border-[#262626] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <img
+            <Avatar
               src={user.avatar}
-              alt={user.name}
-              className="w-16 h-16 rounded-2xl object-cover border-2 border-[#16a34a] shadow-xs"
+              name={user.name}
+              className="w-16 h-16 rounded-2xl border-2 border-[#16a34a] shadow-xs"
+              textClassName="text-2xl"
             />
             <div>
               <div className="flex items-center gap-2">

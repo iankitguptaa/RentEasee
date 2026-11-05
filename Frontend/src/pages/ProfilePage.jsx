@@ -1,10 +1,40 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { api } from '../services/api';
+import { Avatar } from '../components/common/Avatar';
 import { LiquidSelect } from '../components/common/LiquidSelect';
-import { User, ShieldCheck, Save, MapPin } from 'lucide-react';
+import { User, ShieldCheck, Save, MapPin, Camera } from 'lucide-react';
+
+const AVATAR_SIZE = 256;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+// Center-crop to a square and downscale so the stored avatar stays small (~20-40KB).
+const resizeImageToDataUrl = (file) =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const side = Math.min(img.width, img.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = AVATAR_SIZE;
+      canvas.height = AVATAR_SIZE;
+      canvas
+        .getContext('2d')
+        .drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not read image'));
+    };
+    img.src = url;
+  });
 
 export const ProfilePage = () => {
   const { user, setUser, showToast, setIsAuthModalOpen, setAuthMode } = useApp();
+  const fileInputRef = useRef(null);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -60,6 +90,40 @@ export const ProfilePage = () => {
     );
   }
 
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      showToast('Please choose an image file (JPG, PNG or WebP).', 'error');
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      showToast('Image is too large. Please choose one under 5MB.', 'error');
+      return;
+    }
+
+    setUploadingAvatar(true);
+    try {
+      const avatar = await resizeImageToDataUrl(file);
+      setUser((prev) => ({ ...prev, avatar }));
+      try {
+        // Persist to the backend when logged in with a real account
+        if (localStorage.getItem('rentease_token')) {
+          await api.updateProfile({ avatar });
+        }
+        showToast('Profile photo updated!', 'success');
+      } catch {
+        showToast('Photo updated on this device, but could not sync to server.', 'info');
+      }
+    } catch {
+      showToast('Could not process that image. Try another one.', 'error');
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
   const handleSave = (e) => {
     e.preventDefault();
     setUser({
@@ -90,11 +154,30 @@ export const ProfilePage = () => {
         <div className="bg-white dark:bg-[#171717] rounded-2xl p-6 sm:p-8 border border-[#ebebeb] dark:border-[#262626] shadow-xs space-y-6">
           
           <div className="flex items-center gap-4 pb-6 border-b border-[#ebebeb] dark:border-[#262626]">
-            <img
-              src={user.avatar}
-              alt={user.name}
-              className="w-20 h-20 rounded-2xl object-cover border-2 border-[#16a34a] shadow-xs"
-            />
+            <div className="relative shrink-0">
+              <Avatar
+                src={user.avatar}
+                name={user.name}
+                className="w-20 h-20 rounded-2xl border-2 border-[#16a34a] shadow-xs"
+                textClassName="text-3xl"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploadingAvatar}
+                aria-label="Change profile photo"
+                className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full emerald-gradient-btn text-white flex items-center justify-center shadow-md border-2 border-white dark:border-[#171717] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16a34a]"
+              >
+                <Camera className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleAvatarChange}
+                className="hidden"
+              />
+            </div>
             <div>
               <h2 className="text-xl font-bold text-[#171717] dark:text-white">{user.name}</h2>
               <p className="text-xs text-[#888888] dark:text-[#a1a1a1]">{user.email}</p>

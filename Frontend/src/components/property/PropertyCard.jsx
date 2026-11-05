@@ -2,6 +2,7 @@ import React from 'react';
 import { Heart, MapPin, Bed, Bath, Maximize2, ShieldCheck, ArrowRight, Star } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { motion } from 'framer-motion';
+import { Avatar } from '../common/Avatar';
 
 export const PropertyCard = ({ property, index = 0 }) => {
   const { viewPropertyDetails, savedPropertyIds, toggleSaveProperty } = useApp();
@@ -129,10 +130,11 @@ export const PropertyCard = ({ property, index = 0 }) => {
         {/* Footer info & CTA */}
         <div className="flex items-center justify-between pt-1 text-xs border-t border-[#ebebeb] dark:border-[#262626]">
           <div className="flex items-center gap-2">
-            <img
+            <Avatar
               src={property.owner.avatar}
-              alt={property.owner.name}
-              className="w-6 h-6 rounded-full object-cover border border-[#ebebeb] dark:border-[#262626]"
+              name={property.owner.name}
+              className="w-6 h-6 rounded-full border border-[#ebebeb] dark:border-[#262626]"
+              textClassName="text-[10px]"
             />
             <span className="text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1] font-medium truncate max-w-[110px]">
               {property.owner.name}

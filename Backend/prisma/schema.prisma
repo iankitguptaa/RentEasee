@@ -20,7 +20,7 @@ model User {
   password        String
   phone           String?    @default("")
   role            Role       @default(TENANT)
-  avatar          String?    @default("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300")
+  avatar          String?    @default("")
   properties      Property[] @relation("OwnerProperties")
   enquiries       Enquiry[]  @relation("UserEnquiries")
   savedProperties Property[] @relation("SavedUserProperties")
@@ -55,7 +55,7 @@ model Property {
   description   String
   ownerId       String?
   ownerName     String    @default("Verified Owner")
-  ownerAvatar   String    @default("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80")
+  ownerAvatar   String    @default("")
   ownerPhone    String    @default("+91 98765 43210")
   owner         User?     @relation("OwnerProperties", fields: [ownerId], references: [id], onDelete: SetNull)
   savedByUsers  User[]    @relation("SavedUserProperties")
